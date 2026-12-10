@@ -1,9 +1,10 @@
 (function () {
-  /* Must match GLOSSARY.md Search pin = content commit that holds docs/glossary.html + assets. */
-  const GLOSS_SEARCH =
-    "https://htmlpreview.github.io/?https://raw.githubusercontent.com/pedramgoshATgmail/EVALATHAN/025dae761c3c90a9bfa4b61eaaf78cc08ef87cdf/docs/glossary.html";
+  /* Prefer glossary.html deep links - GitHub GLOSSARY.md fragments often miss on first open for late entries. */
+  const GLOSS_HTML =
+    "https://htmlpreview.github.io/?https://raw.githubusercontent.com/pedramgoshATgmail/EVALATHAN/main/docs/glossary.html";
+  const GLOSS_SEARCH = GLOSS_HTML;
   const GLOSS_MD = "https://github.com/pedramgoshATgmail/EVALATHAN/blob/main/GLOSSARY.md";
-  const anchor = (id) => GLOSS_MD + "#user-content-" + id;
+  const anchor = (id) => GLOSS_HTML + "#" + id;
 
   /** Open glossary / external URLs outside the pywebview desk (Mac window.open is often a no-op). */
   function openExternal(url) {
